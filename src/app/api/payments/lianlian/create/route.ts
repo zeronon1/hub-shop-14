@@ -7,6 +7,7 @@ import {
   generateLianlianOrderId,
   getLianlianConfig,
   isLianlianConfigured,
+  lianlianFailureMessage,
   LIANLIAN_SUCCESS_CODE,
 } from "@/lib/lianlian";
 import { patchOrderPaymentIds, saveOrder } from "@/lib/orders";
@@ -96,7 +97,7 @@ export async function POST(request: Request) {
     if (result.code !== LIANLIAN_SUCCESS_CODE || !result.data?.link_url) {
       console.error("[lianlian/create] gateway error", result);
       return NextResponse.json(
-        { error: result.message || "ไม่สามารถสร้างรายการชำระเงินได้" },
+        { error: lianlianFailureMessage(result.code, result.message) },
         { status: 502 },
       );
     }

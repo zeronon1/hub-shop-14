@@ -196,6 +196,20 @@ export function isLianlianConfigured(): boolean {
   return Boolean(merchantId && privateKey);
 }
 
+/** Turn LianLian gateway codes into a message the checkout page can show. */
+export function lianlianFailureMessage(code: number, message: string): string {
+  switch (code) {
+    case 401006:
+      return "LianLian ปฏิเสธคำขอเพราะ IP ของเซิร์ฟเวอร์ยังไม่อยู่ในรายการที่อนุญาต เพิ่ม IP ที่ Merchant Portal → Developers → Dev Config → IP Whitelist แล้วลองใหม่";
+    case 404002:
+      return "ไม่พบร้านค้าบน LianLian ตรวจ Merchant ID และค่า LIANLIAN_ENV ว่าตรงกับ sandbox หรือ production";
+    case 404007:
+      return "ไม่พบการตั้งค่าร้านบน LianLian ตรวจ Store ID ว่าเป็นรหัสร้านจริง ไม่ใช่ Merchant ID";
+    default:
+      return message || "ไม่สามารถสร้างรายการชำระเงินได้";
+  }
+}
+
 type GatewayHttpResponse = {
   status: number;
   text: string;
@@ -330,7 +344,8 @@ export async function createLianlianCheckout(
     ...params,
   };
 
-  if (config.storeId && !payload.store_id) {
+  // Store ID คือรหัสสาขา ไม่ใช่ Merchant ID การส่งค่าที่ซ้ำกันทำให้ gateway ตอบ 404007
+  if (config.storeId && config.storeId !== config.merchantId && !payload.store_id) {
     payload.store_id = config.storeId;
   }
   if (config.productCode && !payload.product_code) {

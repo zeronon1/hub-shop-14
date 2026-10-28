@@ -59,7 +59,7 @@ export default function CheckoutClient() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/checkout/place", {
+      const response = await fetch("/api/payments/lianlian/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -70,14 +70,15 @@ export default function CheckoutClient() {
 
       const data = (await response.json()) as {
         orderNo?: string;
+        payUrl?: string;
         error?: string;
       };
 
-      if (!response.ok || !data.orderNo) {
-        throw new Error(data.error ?? "ไม่สามารถยืนยันคำสั่งซื้อได้");
+      if (!response.ok || !data.payUrl) {
+        throw new Error(data.error ?? "ไม่สามารถสร้างรายการชำระเงินได้");
       }
 
-      window.location.assign(`/checkout/success?order=${encodeURIComponent(data.orderNo)}`);
+      window.location.assign(data.payUrl);
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "เกิดข้อผิดพลาด");
       setLoading(false);
@@ -99,9 +100,9 @@ export default function CheckoutClient() {
               aria-hidden="true"
             />
             <div>
-              <p className="text-base font-bold">กำลังยืนยันคำสั่งซื้อ</p>
+              <p className="text-base font-bold">กำลังไปหน้าชำระเงิน</p>
               <p className="mt-1 text-sm text-foreground/65">
-                กรุณารอสักครู่
+                ระบบกำลังเชื่อมต่อ LianLian
               </p>
             </div>
           </div>
@@ -185,7 +186,7 @@ export default function CheckoutClient() {
                   className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
                   aria-hidden="true"
                 />
-                กำลังยืนยัน...
+                กำลังไปหน้าชำระเงิน...
               </>
             ) : (
               "ชำระเงิน"
