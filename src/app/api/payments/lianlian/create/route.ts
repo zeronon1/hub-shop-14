@@ -22,6 +22,18 @@ type CreatePaymentBody = {
   note?: string;
 };
 
+/** Empty is allowed. Reject local-parts LianLian will not accept (dot at the edge, or ".."). */
+function isInvalidCustomerEmail(email: string | undefined): boolean {
+  const value = email?.trim() ?? "";
+  if (!value) return false;
+  const match = /^([^\s@]+)@([^\s@]+\.[^\s@]+)$/.exec(value);
+  if (!match) return true;
+  const [, local, domain] = match;
+  if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return true;
+  if (domain.startsWith(".") || domain.endsWith(".") || domain.includes("..")) return true;
+  return false;
+}
+
 export async function POST(request: Request) {
   try {
     if (!isLianlianConfigured()) {
@@ -39,6 +51,13 @@ export async function POST(request: Request) {
 
     if (!body.customerName?.trim() || !body.customerPhone?.trim() || !body.shippingAddress?.trim()) {
       return NextResponse.json({ error: "กรุณากรอกข้อมูลให้ครบถ้วน" }, { status: 400 });
+    }
+
+    if (isInvalidCustomerEmail(body.customerEmail)) {
+      return NextResponse.json(
+        { error: "อีเมลไม่ถูกต้อง กรุณาตรวจสอบจุดและเครื่องหมาย @ แล้วลองใหม่" },
+        { status: 400 },
+      );
     }
 
     const payableItems = body.items.filter((item) => item.priceBaht > 0);
@@ -98,7 +117,7 @@ export async function POST(request: Request) {
       console.error("[lianlian/create] gateway error", result);
       return NextResponse.json(
         { error: lianlianFailureMessage(result.code, result.message) },
-        { status: 502 },
+        { status: 422 },
       );
     }
 
