@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import type { HomeGalleryImage } from "@/lib/homepage-types";
 
 type GallerySectionProps = {

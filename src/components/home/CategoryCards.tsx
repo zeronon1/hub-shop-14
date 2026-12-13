@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import Link from "next/link";
 import type { HomeCategoryCard } from "@/lib/homepage-types";
 

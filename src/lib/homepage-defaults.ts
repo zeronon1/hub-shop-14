@@ -4,7 +4,7 @@ export const HOMEPAGE_CONTENT_ID = "homepage";
 
 export const defaultHomepageContent: HomepageContent = {
   heroBanner: {
-    image: "/banner/banner-hero-sarutobi-anime-figures-storm.png",
+    image: "/banner/banner-hero-sarutobi-anime-figures-storm.webp",
     alt: "Momotaro Shop ร้านโมเดล ฟิกเกอร์ และของสะสมลิขสิทธิ์จากประเทศญี่ปุ่น",
   },
   categoryCards: [
@@ -30,12 +30,12 @@ export const defaultHomepageContent: HomepageContent = {
     },
   ],
   brandLogos: [
-    { image: "/brands/brand-logo-one-piece.png", alt: "One Piece" },
-    { image: "/brands/brand-logo-demon-slayer.png", alt: "Demon Slayer" },
+    { image: "/brands/brand-logo-one-piece.webp", alt: "One Piece" },
+    { image: "/brands/brand-logo-demon-slayer.webp", alt: "Demon Slayer" },
     { image: "/brands/brand-logo-naruto.gif", alt: "Naruto" },
     { image: "/brands/brand-logo-attack-on-titan.webp", alt: "Attack on Titan" },
     { image: "/brands/brand-logo-bleach.gif", alt: "Bleach" },
-    { image: "/brands/brand-logo-frieren.png", alt: "Frieren" },
+    { image: "/brands/brand-logo-frieren.webp", alt: "Frieren" },
   ],
   collectionSection: {
     eyebrow: "Momotaro Shop",
@@ -43,7 +43,7 @@ export const defaultHomepageContent: HomepageContent = {
     titleAccent: "COLLECTION",
     description:
       "รวมโมเดลและฟิกเกอร์จากอนิเมะชื่อดัง Ichiban Kuji, MASTERLISE, Grandista และ Prize Figure จาก One Piece, Demon Slayer, Dragon Ball, Naruto, My Hero Academia, Jujutsu Kaisen และอีกมากมาย",
-    image: "/about/about-sarutobi-anime-figures-promo.png",
+    image: "/about/about-sarutobi-anime-figures-promo.webp",
     buttonLabel: "Shop Now",
     buttonHref: "/products",
   },
@@ -52,7 +52,7 @@ export const defaultHomepageContent: HomepageContent = {
     recommend: {
       title: "Our Recommend",
       banner: {
-        image: "/banner/banner-recommend-sarutobi-anime-figures-collectibles.png",
+        image: "/banner/banner-recommend-sarutobi-anime-figures-collectibles.webp",
         alt: "Momotaro Shop Recommended Collection",
       },
     },

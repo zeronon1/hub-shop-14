@@ -1,16 +1,16 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 const slides = [
   {
-    src: "/banner/banner-hero-solar-calibration-industrial.png",
+    src: "/banner/banner-hero-solar-calibration-industrial.webp",
     alt: "ผู้นำด้านการสอบเทียบและตรวจสอบเครื่องมือวัดอุตสาหกรรม ครบวงจร ได้รับการรับรองมาตรฐาน ISO/IEC 17025:2017",
   },
   {
-    src: "/banner/banner-hero-lab-calibration-technicians.png",
+    src: "/banner/banner-hero-lab-calibration-technicians.webp",
     alt: "ผู้นำด้านการสอบเทียบและตรวจสอบเครื่องมือวัดอุตสาหกรรม ครบวงจร ทีมช่างเทคนิคในห้องแล็บและโรงงาน",
   },
 ];

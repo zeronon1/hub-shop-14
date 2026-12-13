@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import type { HomeBanner } from "@/lib/homepage-types";
 
 type HeroCarouselProps = {

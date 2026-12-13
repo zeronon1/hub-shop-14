@@ -3,7 +3,7 @@ import AboutSection from "@/components/home/AboutSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import { defaultHomepageContent } from "@/lib/homepage-defaults";
 
-const BG_IMAGE = "/bg/bg-about-services-tech-abstract-purple.png";
+const BG_IMAGE = "/bg/bg-about-services-tech-abstract-purple.webp";
 
 export default function AboutServicesBlock() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import Link from "next/link";
 import { formatBaht, lineTotalBaht } from "@/lib/cart";
 import { useCart } from "@/contexts/CartContext";

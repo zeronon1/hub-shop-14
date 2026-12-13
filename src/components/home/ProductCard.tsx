@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import Link from "next/link";
 import ProductPrice, { ProductSaleBadge } from "@/components/product/ProductPrice";
 import { type Product } from "@/lib/site-data";

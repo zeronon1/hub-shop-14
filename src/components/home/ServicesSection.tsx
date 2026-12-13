@@ -1,8 +1,8 @@
-import Image from "next/image";
+import Image from "@/components/AppImage";
 
 const services = [
   {
-    image: encodeURI("/LINE_ALBUM_7626  _260622_9.jpg"),
+    image: encodeURI("/LINE_ALBUM_7626  _260622_9.webp"),
     alt: "ช่างเทคนิคสอบเทียบเครื่องชั่งในห้องแล็บมาตรฐาน ISO/IEC 17025",
     title: "บริการสอบเทียบ",
     titleLine2: "เครื่องมือวัดอุตสาหกรรม",
@@ -16,7 +16,7 @@ const services = [
     ],
   },
   {
-    image: encodeURI("/LINE_ALBUM_23526 _260622_3.jpg"),
+    image: encodeURI("/LINE_ALBUM_23526 _260622_3.webp"),
     alt: "ทีมงานตรวจสอบเครื่องมือวัดนอกสถานที่ที่โรงงานอุตสาหกรรม",
     title: "บริการสอบเทียบ On-site ภายใน 3 วัน",
     subtitle: "บริการนอกสถานที่ ครอบคลุมทั่วประเทศ",
@@ -32,7 +32,7 @@ const services = [
     ],
   },
   {
-    image: encodeURI("/LINE_ALBUM_2342569 _260622_1.jpg"),
+    image: encodeURI("/LINE_ALBUM_2342569 _260622_1.webp"),
     alt: "วิศวกรตรวจซ่อมและบำรุงรักษาเครื่องมือวัดอุตสาหกรรม",
     title: "บริการตรวจซ่อมและบำรุงรักษา",
     subtitle: "Maintenance & Repair โดยทีมวิศวกรผู้เชี่ยวชาญ",
@@ -49,7 +49,7 @@ const services = [
   },
 ];
 
-export const SECTION_BG = "/bg/bg-services-power-towers-purple-waves.png";
+export const SECTION_BG = "/bg/bg-services-power-towers-purple-waves.webp";
 
 export default function ServicesSection() {
   return (
@@ -149,26 +149,26 @@ export default function ServicesSection() {
   );
 }
 
-const PORTFOLIO_BG = "/bg/bg-about-services-tech-abstract-purple.png";
+const PORTFOLIO_BG = "/bg/bg-about-services-tech-abstract-purple.webp";
 
 const galleryPath = (filename: string) => encodeURI(`/gellary/${filename}`);
 
 const portfolioImages = [
-  { src: galleryPath("LINE_ALBUM__230121_022.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_19569 _260.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_7626  _260622_8.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_00_230323.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM__230323.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_291126.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_Infinity Solor_230121_1.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_18526 _260622_2.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_271124  _4.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_18526 _260622_1.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_271126.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_ 1426_260622_1.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_ 5224_240818_1.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_23526_260622_2.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
-  { src: galleryPath("LINE_ALBUM_2342569 _260622_5.jpg"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM__230121_022.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_19569 _260.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_7626  _260622_8.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_00_230323.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM__230323.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_291126.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_Infinity Solor_230121_1.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_18526 _260622_2.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_271124  _4.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_18526 _260622_1.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_271126.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_ 1426_260622_1.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_ 5224_240818_1.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_23526_260622_2.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
+  { src: galleryPath("LINE_ALBUM_2342569 _260622_5.webp"), alt: "ผลงานสอบเทียบเครื่องมือวัด STC" },
 ];
 
 export function PortfolioSection() {

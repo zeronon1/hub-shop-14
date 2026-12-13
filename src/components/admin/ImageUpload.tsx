@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import { useRef, useState } from "react";
 import ImageSizeHint from "@/components/admin/ImageSizeHint";
 import type { ImageUploadSpec } from "@/lib/admin/image-upload-specs";

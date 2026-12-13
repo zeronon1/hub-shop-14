@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import Link from "next/link";
 import { formatEmails, mailtoHref } from "@/lib/contact-info";
 import { getSiteNavigation } from "@/lib/navigation";

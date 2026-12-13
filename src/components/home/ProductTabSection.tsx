@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import { useMemo, useState } from "react";
 import ProductCard from "@/components/home/ProductCard";
 import type { HomeBanner } from "@/lib/homepage-types";
 import type { Product } from "@/lib/site-data";
 
-const NEW_ARRIVAL_BG = "/bg/bg-new-arrival-washi-seigaiha-clouds.png";
+const NEW_ARRIVAL_BG = "/bg/bg-new-arrival-washi-seigaiha-clouds.webp";
 
 type TabOption = {
   id: string;

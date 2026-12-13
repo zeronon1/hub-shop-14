@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import type { CatalogBanner } from "@/lib/site-data";
 
 type CatalogHeroProps = {

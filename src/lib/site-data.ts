@@ -2,7 +2,7 @@ export const siteInfo = {
   name: "One Box Shop",
   tagline:
     "ร้านโมเดล ฟิกเกอร์ และของสะสมลิขสิทธิ์จากประเทศญี่ปุ่น คัดสรรสินค้าคุณภาพสำหรับนักสะสมทุกระดับ",
-  logo: "/logo/logo-one-box-card-game-shop.png",
+  logo: "/logo/logo-one-box-card-game-shop.webp",
   aboutTitle: "เกี่ยวกับ Momotaro Shop",
   aboutParagraphs: [
     "Momotaro Shop คือร้านโมเดล ฟิกเกอร์ และของสะสมลิขสิทธิ์จากประเทศญี่ปุ่น ที่ก่อตั้งขึ้นจากความชื่นชอบในอนิเมะและวัฒนธรรมการสะสม โดยมุ่งมั่นในการคัดสรรสินค้าคุณภาพสำหรับนักสะสมทุกระดับ",
@@ -26,7 +26,7 @@ export const navItems = [
 ] as const;
 
 export const heroBanner = {
-  image: "/banner/banner-hero-sarutobi-anime-figures-storm.png",
+  image: "/banner/banner-hero-sarutobi-anime-figures-storm.webp",
   alt: "Momotaro Shop ร้านโมเดล ฟิกเกอร์ และของสะสมลิขสิทธิ์จากประเทศญี่ปุ่น",
 } as const;
 
@@ -55,11 +55,11 @@ export const categoryCards = [
 
 export const brandLogos = [
   {
-    image: "/brands/brand-logo-one-piece.png",
+    image: "/brands/brand-logo-one-piece.webp",
     alt: "One Piece",
   },
   {
-    image: "/brands/brand-logo-demon-slayer.png",
+    image: "/brands/brand-logo-demon-slayer.webp",
     alt: "Demon Slayer",
   },
   {
@@ -75,7 +75,7 @@ export const brandLogos = [
     alt: "Bleach",
   },
   {
-    image: "/brands/brand-logo-frieren.png",
+    image: "/brands/brand-logo-frieren.webp",
     alt: "Frieren",
   },
 ] as const;
@@ -85,7 +85,7 @@ export const collectionSection = {
   titleAccent: "COLLECTION",
   description:
     "รวมโมเดลและฟิกเกอร์จากอนิเมะชื่อดัง Ichiban Kuji, MASTERLISE, Grandista และ Prize Figure จาก One Piece, Demon Slayer, Dragon Ball, Naruto, My Hero Academia, Jujutsu Kaisen และอีกมากมาย",
-  image: "/about/about-sarutobi-anime-figures-promo.png",
+  image: "/about/about-sarutobi-anime-figures-promo.webp",
   buttonLabel: "Shop Now",
   buttonHref: "/products",
 } as const;
@@ -110,14 +110,14 @@ export type CatalogBanner = {
 };
 
 export const defaultCatalogBanner: CatalogBanner = {
-  image: "/banner/banner-recommend-sarutobi-anime-figures-collectibles.png",
+  image: "/banner/banner-recommend-sarutobi-anime-figures-collectibles.webp",
   alt: "Catalog สินค้า Momotaro Shop — โมเดล ฟิกเกอร์ และของสะสมลิขสิทธิ์จากประเทศญี่ปุ่น",
 };
 
 /** แก้ไขรูป banner แต่ละ catalog ได้ที่นี่ — หมวดที่ไม่มีจะใช้ defaultCatalogBanner */
 export const catalogBanners: Partial<Record<ProductTabId, CatalogBanner>> = {
   "one-piece": {
-    image: "/banner/banner-catalog-one-piece-figure-luffy-akainu-aokiji.png",
+    image: "/banner/banner-catalog-one-piece-figure-luffy-akainu-aokiji.webp",
     alt: "One Piece Figure — คอลเลกชันฟิกเกอร์สะสม One Piece สายอนิเมะห้ามพลาด",
   },
 };
@@ -131,8 +131,8 @@ export function getCatalogBanner(category?: ProductTabId): CatalogBanner {
 
 /** รูปโลโก้/ภาพหมวด fallback เมื่อ CMS ยังไม่มี category.image */
 export const categoryImageFallbacks: Partial<Record<ProductTabId, string>> = {
-  "one-piece": "/brands/brand-logo-one-piece.png",
-  "demon-slayer": "/brands/brand-logo-demon-slayer.png",
+  "one-piece": "/brands/brand-logo-one-piece.webp",
+  "demon-slayer": "/brands/brand-logo-demon-slayer.webp",
   naruto: "/brands/brand-logo-naruto.gif",
   bleach: "/brands/brand-logo-bleach.gif",
   aot: "/brands/brand-logo-attack-on-titan.webp",
@@ -430,7 +430,7 @@ export const mockProducts: Product[] = mockProductsData.map((product, index) => 
 }));
 
 export const recommendBanner = {
-  image: "/banner/banner-recommend-sarutobi-anime-figures-collectibles.png",
+  image: "/banner/banner-recommend-sarutobi-anime-figures-collectibles.webp",
   alt: "Momotaro Shop Recommended Collection",
 } as const;
 

@@ -1,4 +1,5 @@
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import sharp from "sharp";
 
 function getSpacesConfig() {
   const key = process.env.DO_SPACES_KEY;
@@ -39,26 +40,56 @@ function sanitizeFilename(name: string) {
     .replace(/^-|-$/g, "");
 }
 
-export async function uploadToSpaces(
-  file: File,
-  folder = "shop-13/uploads",
-): Promise<string> {
-  const { bucket, cdnUrl } = getSpacesConfig();
-  const timestamp = Date.now();
-  const safeName = sanitizeFilename(file.name || "upload.jpg");
-  const key = `${folder}/${timestamp}-${safeName}`;
+const PREPARED_WIDTHS = [640, 1080, 1920] as const;
 
-  const buffer = Buffer.from(await file.arrayBuffer());
+async function putObject(key: string, body: Buffer, contentType: string) {
+  const { bucket, cdnUrl } = getSpacesConfig();
 
   await getS3Client().send(
     new PutObjectCommand({
       Bucket: bucket,
       Key: key,
-      Body: buffer,
-      ContentType: file.type || "application/octet-stream",
+      Body: body,
+      ContentType: contentType,
       ACL: "public-read",
+      CacheControl: "public, max-age=31536000, immutable",
     }),
   );
 
   return `${cdnUrl.replace(/\/$/, "")}/${key}`;
+}
+
+export async function uploadToSpaces(
+  file: File,
+  folder = "shop-13/uploads",
+): Promise<string> {
+  const timestamp = Date.now();
+  const originalName = sanitizeFilename(file.name || "upload.jpg");
+
+  if (file.type === "image/gif" || file.type === "image/svg+xml") {
+    const key = `${folder}/${timestamp}-${originalName}`;
+    return putObject(key, Buffer.from(await file.arrayBuffer()), file.type);
+  }
+
+  const input = Buffer.from(await file.arrayBuffer());
+  const stem = sanitizeFilename(originalName.replace(/\.[^.]+$/, "") || "upload");
+  const encoded = await Promise.all(
+    PREPARED_WIDTHS.map(async (width) => ({
+      width,
+      body: await sharp(input)
+        .rotate()
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 75 })
+        .toBuffer(),
+    })),
+  );
+
+  await Promise.all(
+    encoded.map(({ width, body }) =>
+      putObject(`${folder}/${timestamp}-${stem}.opt-${width}.webp`, body, "image/webp"),
+    ),
+  );
+
+  const largest = encoded.reduce((current, item) => (item.width > current.width ? item : current));
+  return putObject(`${folder}/${timestamp}-${stem}.opt.webp`, largest.body, "image/webp");
 }

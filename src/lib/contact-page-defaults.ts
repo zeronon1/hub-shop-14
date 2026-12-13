@@ -35,7 +35,7 @@ export const defaultContactPageContent: ContactPageContent = {
   channelsTitle: "ช่องทางติดต่อ",
   channelsIntro: "เลือกช่องทางที่สะดวก — แนะนำติดต่อผ่าน Line เพื่อตอบกลับเร็วที่สุด",
   lineQr: {
-    src: "/contact/contact-qr-line-sales.png",
+    src: "/contact/contact-qr-line-sales.webp",
     alt: "QR Code เพิ่มเพื่อน Line Momotaro Shop",
     caption: "สแกนเพื่อเพิ่มเพื่อน Line",
   },
